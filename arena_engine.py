@@ -7,7 +7,7 @@ DNA_FILE = "arena_logs/evolution_dna.json"
 def ask_ai(role_prompt, user_msg):
     if not GROQ_KEY:
         return f"[SIMULATED {role_prompt[:12]}] Adversarial vector & self-healing patch verified."
-    url = "https://groq.com"
+    url = "https://api.groq.com/openai/v1/chat/completions"
     headers = {"Authorization": f"Bearer {GROQ_KEY}", "Content-Type": "application/json"}
     data = json.dumps({
         "model": "llama-3.3-70b-versatile",
