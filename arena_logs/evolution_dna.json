@@ -4,5 +4,11 @@
     "timestamp": "2026-12-23T05:16:07.094880",
     "red_attack": "[SIMULATED You are an] Payload generated & patched.",
     "blue_patch": "[SIMULATED You are an] Payload generated & patched."
+  },
+  {
+    "generation": 2,
+    "timestamp": "2026-12-23T05:20:19.415265",
+    "red_attack": "[SIMULATED You are an E] Adversarial vector & self-healing patch verified.",
+    "blue_patch": "[SIMULATED You are an A] Adversarial vector & self-healing patch verified."
   }
 ]
