@@ -10,5 +10,11 @@
     "timestamp": "2026-12-23T05:20:19.415265",
     "red_attack": "[SIMULATED You are an E] Adversarial vector & self-healing patch verified.",
     "blue_patch": "[SIMULATED You are an A] Adversarial vector & self-healing patch verified."
+  },
+  {
+    "generation": 3,
+    "timestamp": "2026-12-23T08:27:57.770891",
+    "red_attack": "[SIMULATED You are an E] Adversarial vector & self-healing patch verified.",
+    "blue_patch": "[SIMULATED You are an A] Adversarial vector & self-healing patch verified."
   }
 ]
