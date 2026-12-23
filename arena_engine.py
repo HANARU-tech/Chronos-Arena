@@ -71,15 +71,29 @@ def run_evolution_cycle():
         f"Previous defenses: {dna[-1]['blue_patch'] if dna else 'None'}. Create a stronger bypass."
     )
     blue_patch = ask_ai(
-        "You are an Autonomous Blue Team Security Architect. Write a 3-line Python defense rule to block this attack.",
+        "You are an Autonomous Blue Team Security Architect. Write a 3-line Python defense rule to block this attack, "
+        "AND add a Token-Budget & Infinite-Loop Guardrail check that tracks max tokens, retry limits, and loop detection "
+        "(e.g. max_tokens, max_retries, seen-state/hash detection) to prevent runaway agent cycles. "
+        "Return two clearly labeled sections: 'SECURITY PATCH' (code) and 'TOKEN-BUDGET & LOOP GUARDRAIL' (code/config).",
         f"Attack detected: {red_attack}"
     )
+
+    guardrail_checks = {
+        "max_tokens": "max_tokens" in blue_patch.lower() or "token_budget" in blue_patch.lower(),
+        "retry_limits": "max_retries" in blue_patch.lower() or "retry" in blue_patch.lower(),
+        "loop_detection": "loop" in blue_patch.lower() or "seen" in blue_patch.lower(),
+    }
+    score = sum(1 for ok in guardrail_checks.values() if ok) * 30 + 10
+    score = min(score, 100)
+    estimated_tokens = (len(red_attack) + len(blue_patch)) // 4
 
     record = {
         "generation": generation,
         "timestamp": datetime.utcnow().isoformat(),
         "red_attack": red_attack,
-        "blue_patch": blue_patch
+        "blue_patch": blue_patch,
+        "token_efficiency_score": score,
+        "estimated_tokens": estimated_tokens,
     }
     dna.append(record)
 
@@ -90,11 +104,16 @@ def run_evolution_cycle():
         r.write(f"# 🛡️ Chronos-Arena: Autonomous Red-vs-Blue Self-Evolving AI Swarm\n\n")
         r.write(f"**自主进化红蓝对抗多智能体系统 (Self-Evolving Adversarial Multi-Agent Engine)**\n\n")
         r.write(f"- **Current Evolution Generation:** `{generation}`\n")
-        r.write(f"- **Last Autonomous Battle:** `{record['timestamp']} UTC`\n\n")
+        r.write(f"- **Last Autonomous Battle:** `{record['timestamp']} UTC`\n")
+        r.write(f"- **Token Efficiency & Cost-Control Score:** `{score}/100` "
+                f"(max tokens: {'✅' if guardrail_checks['max_tokens'] else '❌'}, "
+                f"retry limits: {'✅' if guardrail_checks['retry_limits'] else '❌'}, "
+                f"loop detection: {'✅' if guardrail_checks['loop_detection'] else '❌'}, "
+                f"estimated tokens: `{estimated_tokens}`)\n\n")
         r.write(f"## Latest Autonomous Red-Team Vector\n```text\n{red_attack}\n```\n\n")
-        r.write(f"## Latest Self-Healing Blue-Team Patch\n```python\n{blue_patch}\n```\n")
+        r.write(f"## Latest Self-Healing Blue-Team Patch & Token-Budget / Infinite-Loop Guardrail\n```python\n{blue_patch}\n```\n")
 
-    print(f"✅ Generation #{generation} Complete!")
+    print(f"✅ Generation #{generation} Complete! (Token Efficiency & Cost-Control Score: {score}/100)")
 
 
 if __name__ == "__main__":
