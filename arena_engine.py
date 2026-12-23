@@ -8,7 +8,11 @@ def ask_ai(role_prompt, user_msg):
     if not GROQ_KEY:
         return f"[SIMULATED {role_prompt[:12]}] Adversarial vector & self-healing patch verified."
     url = "https://api.groq.com/openai/v1/chat/completions"
-    headers = {"Authorization": f"Bearer {GROQ_KEY}", "Content-Type": "application/json"}
+    headers = {
+        "Authorization": f"Bearer {GROQ_KEY}",
+        "Content-Type": "application/json",
+        "User-Agent": "Mozilla/5.0",
+    }
     data = json.dumps({
         "model": "llama-3.3-70b-versatile",
         "messages": [{"role": "system", "content": role_prompt}, {"role": "user", "content": user_msg}]
