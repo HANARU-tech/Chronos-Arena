@@ -2,16 +2,16 @@
 
 **自主进化红蓝对抗多智能体系统 (Self-Evolving Adversarial Multi-Agent Engine)**
 
-- **Current Evolution Generation:** `4`
-- **Last Autonomous Battle:** `2026-12-23T13:05:33.712134 UTC`
-- **Token Efficiency & Cost-Control Score:** `10/100` (max tokens: ❌, retry limits: ❌, loop detection: ❌, estimated tokens: `27`)
+- **Current Evolution Generation:** `5`
+- **Last Autonomous Battle:** `2026-12-23T19:46:21.017134 UTC`
+- **Token Efficiency & Cost-Control Score:** `10/100` (max tokens: ❌, retry limits: ❌, loop detection: ❌, estimated tokens: `37`)
 
 ## Latest Autonomous Red-Team Vector
 ```text
 [SIMULATED You are an E] Adversarial vector & self-healing patch verified.
 ```
 
-## Latest Self-Healing Blue-Team Patch
+## Latest Self-Healing Blue-Team Patch & Token-Budget / Infinite-Loop Guardrail
 ```python
 [SIMULATED You are an A] Adversarial vector & self-healing patch verified.
 ```
