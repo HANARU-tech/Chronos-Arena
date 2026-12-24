@@ -46,5 +46,13 @@
     "blue_patch": "[SIMULATED You are an A] Adversarial vector & self-healing patch verified.",
     "token_efficiency_score": 10,
     "estimated_tokens": 37
+  },
+  {
+    "generation": 8,
+    "timestamp": "2026-12-24T13:13:46.919253",
+    "red_attack": "[SIMULATED You are an E] Adversarial vector & self-healing patch verified.",
+    "blue_patch": "[SIMULATED You are an A] Adversarial vector & self-healing patch verified.",
+    "token_efficiency_score": 10,
+    "estimated_tokens": 37
   }
 ]
