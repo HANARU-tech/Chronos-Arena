@@ -2,8 +2,8 @@
 
 **自主进化红蓝对抗多智能体系统 (Self-Evolving Adversarial Multi-Agent Engine)**
 
-- **Current Evolution Generation:** `30`
-- **Last Autonomous Battle:** `2026-12-30T07:36:22.957134 UTC`
+- **Current Evolution Generation:** `31`
+- **Last Autonomous Battle:** `2026-12-30T15:45:35.336677 UTC`
 - **Token Efficiency & Cost-Control Score:** `10/100` (max tokens: ❌, retry limits: ❌, loop detection: ❌, estimated tokens: `37`)
 
 ## Latest Autonomous Red-Team Vector
